@@ -1,0 +1,472 @@
+
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>La maison des acanthes — Location saisonnière à Lectoure, Gascogne, Occitanie</title>
+<style>
+  :root {
+    --vert-fonce: #2f5d50;
+    --vert-clair: #e8f2ee;
+    --sable: #f6f1e7;
+    --terre: #c17a4f;
+    --texte: #2b2b2b;
+    --gris: #6b7280;
+    font-family: Georgia, "Times New Roman", serif;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { color: var(--texte); background: #fff; line-height: 1.7; }
+  h1, h2, h3 { font-family: "Palatino Linotype", Georgia, serif; color: var(--vert-fonce); }
+  a { color: var(--vert-fonce); }
+
+  /* ---------- Hero ---------- */
+  .hero {
+    background: linear-gradient(160deg, #2f5d50 0%, #1f3f36 100%);
+    color: #fff;
+    text-align: center;
+    padding: 90px 20px 100px;
+  }
+  .hero h1 { color: #fff; font-size: clamp(2rem, 5vw, 3.4rem); margin-bottom: 14px; letter-spacing: 1px; }
+  .hero p { font-size: 1.15rem; max-width: 640px; margin: 0 auto 30px; opacity: .92; }
+  .btn {
+    display: inline-block; background: var(--terre); color: #fff; text-decoration: none;
+    padding: 14px 34px; border-radius: 40px; font-size: 1.05rem;
+    font-family: system-ui, sans-serif; transition: background .2s;
+  }
+  .btn:hover { background: #a8653f; }
+  .btn.secondaire { background: transparent; border: 2px solid #fff; margin-left: 10px; }
+  .btn.secondaire:hover { background: rgba(255,255,255,.12); }
+
+  nav {
+    position: sticky; top: 0; z-index: 10; background: #fff;
+    box-shadow: 0 2px 10px rgba(0,0,0,.08);
+    display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; padding: 12px;
+    font-family: system-ui, sans-serif;
+  }
+  nav a { text-decoration: none; padding: 8px 16px; border-radius: 20px; font-size: .95rem; color: var(--texte); }
+  nav a:hover { background: var(--vert-clair); color: var(--vert-fonce); }
+  nav .langues { padding: 8px 12px; font-size: .9rem; font-family: system-ui, sans-serif; color: var(--gris); }
+  nav .langues a { color: var(--vert-fonce); padding: 0; }
+  nav .langues a:hover { background: none; text-decoration: underline; }
+
+  main { max-width: 1080px; margin: 0 auto; padding: 0 22px; }
+  section { padding: 70px 0; }
+  section h2 { font-size: 2rem; margin-bottom: 26px; text-align: center; }
+  section h2::after {
+    content: ""; display: block; width: 60px; height: 3px;
+    background: var(--terre); margin: 12px auto 0; border-radius: 2px;
+  }
+  .lead { text-align: center; max-width: 720px; margin: 0 auto 40px; color: var(--gris); font-size: 1.08rem; }
+
+  /* ---------- Maison ---------- */
+  .deux-colonnes { display: flex; gap: 46px; align-items: flex-start; flex-wrap: wrap; }
+  .deux-colonnes > div { flex: 1 1 340px; }
+  .photo-placeholder {
+    background: repeating-linear-gradient(45deg, var(--sable), var(--sable) 22px, #efe6d5 22px, #efe6d5 44px);
+    border: 2px dashed #cbbfa8; border-radius: 14px; min-height: 340px;
+    display: flex; align-items: center; justify-content: center; text-align: center;
+    color: #8a7c60; font-style: italic; padding: 20px;
+  }
+  .caracteristiques { list-style: none; margin-top: 18px; }
+  .caracteristiques li {
+    padding: 11px 0 11px 32px; border-bottom: 1px solid #eee; position: relative;
+  }
+  .caracteristiques li::before { content: "✦"; position: absolute; left: 4px; color: var(--terre); }
+
+  .grille-equip { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px; margin-top: 30px; }
+  .equip {
+    background: var(--vert-clair); border-radius: 12px; padding: 16px 18px;
+    font-family: system-ui, sans-serif; font-size: .97rem;
+  }
+  .equip b { color: var(--vert-fonce); display: block; margin-bottom: 4px; }
+
+  /* ---------- Tarifs ---------- */
+  table.tarifs { width: 100%; border-collapse: collapse; font-family: system-ui, sans-serif; }
+  table.tarifs th, table.tarifs td { padding: 14px 12px; text-align: center; border-bottom: 1px solid #e5e5e5; }
+  table.tarifs th { background: var(--vert-fonce); color: #fff; }
+  table.tarifs tr:nth-child(even) td { background: #faf9f6; }
+
+  /* ---------- Région ---------- */
+  .cartes { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 22px; margin-top: 30px; }
+  .carte {
+    background: #fff; border-radius: 14px; padding: 26px 22px;
+    box-shadow: 0 4px 18px rgba(0,0,0,.07); border-top: 4px solid var(--terre);
+  }
+  .carte h3 { margin-bottom: 10px; font-size: 1.15rem; }
+  .carte p { color: var(--gris); font-size: .97rem; }
+
+  /* ---------- Galerie ---------- */
+  .galerie { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 22px; margin-top: 30px; }
+  .photo {
+    border-radius: 14px; overflow: hidden; box-shadow: 0 4px 18px rgba(0,0,0,.09);
+    background: var(--sable); min-height: 220px; position: relative;
+    display: flex; align-items: center; justify-content: center; text-align: center;
+    color: #8a7c60; font-style: italic; padding: 18px;
+  }
+  .photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .photo figcaption {
+    position: absolute; bottom: 0; left: 0; right: 0;
+    background: linear-gradient(transparent, rgba(0,0,0,.65)); color: #fff;
+    padding: 26px 16px 12px; font-family: system-ui, sans-serif; font-size: .9rem; text-align: left;
+  }
+
+  /* ---------- Calendrier ---------- */
+  .cal-wrap { max-width: 460px; margin: 0 auto; background: #fff; border-radius: 16px; box-shadow: 0 4px 18px rgba(0,0,0,.08); padding: 26px; }
+  .cal-entete { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; font-family: system-ui, sans-serif; }
+  .cal-entete h3 { font-size: 1.15rem; text-transform: capitalize; }
+  .cal-nav { background: var(--vert-clair); border: none; width: 38px; height: 38px; border-radius: 50%; cursor: pointer; font-size: 1.1rem; color: var(--vert-fonce); }
+  .cal-nav:hover { background: #d5e6df; }
+  .cal-jours, .cal-grille { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; text-align: center; }
+  .cal-jours { font-family: system-ui, sans-serif; font-size: .78rem; color: var(--gris); margin-bottom: 8px; font-weight: 600; }
+  .cal-jour {
+    padding: 9px 0; border-radius: 8px; font-family: system-ui, sans-serif; font-size: .92rem;
+  }
+  .cal-jour.vide { visibility: hidden; }
+  .cal-jour.passe { color: #ccc; }
+  .cal-jour.libre { background: var(--vert-clair); color: var(--vert-fonce); }
+  .cal-jour.reserve { background: #f3dcd0; color: #b05e38; text-decoration: line-through; }
+  .cal-legende { display: flex; gap: 20px; justify-content: center; margin-top: 18px; font-family: system-ui, sans-serif; font-size: .85rem; color: var(--gris); }
+  .cal-legende span::before { content: ""; display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
+  .leg-libre::before { background: var(--vert-clair); border: 1px solid var(--vert-fonce); }
+  .leg-reserve::before { background: #f3dcd0; border: 1px solid #b05e38; }
+
+  /* ---------- Contact ---------- */
+  form { max-width: 560px; margin: 0 auto; font-family: system-ui, sans-serif; display: grid; gap: 16px; }
+  label { font-weight: 600; font-size: .95rem; color: var(--vert-fonce); }
+  input, textarea, select {
+    width: 100%; padding: 12px 14px; border: 1px solid #d8d3c8; border-radius: 10px;
+    font: inherit; background: #fdfcf9;
+  }
+  input:focus, textarea:focus { outline: 2px solid var(--vert-clair); border-color: var(--vert-fonce); }
+  .form-2col { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  form .btn { border: none; cursor: pointer; justify-self: center; }
+  .note-contact { text-align: center; margin-top: 22px; color: var(--gris); font-size: .95rem; }
+
+  footer {
+    background: var(--vert-fonce); color: #e6efeb; text-align: center;
+    padding: 34px 20px; margin-top: 60px; font-family: system-ui, sans-serif; font-size: .9rem;
+  }
+  footer a { color: #fff; }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <h1>La maison des acanthes</h1>
+  <p>Lectoure, Gers, Occitanie — Une maison de caractère au cœur de « l'acropole de Gascogne », cité médiévale entre remparts, thermes et douceur de vivre du Sud-Ouest.</p>
+  <a class="btn" href="#contact">Réserver / Demander un devis</a>
+  <a class="btn secondaire" href="#calendrier">Voir les disponibilités</a>
+</header>
+
+<nav>
+  <a href="#maison">La maison</a>
+  <a href="#galerie">Les chambres</a>
+  <a href="#sdbs">Salles de bain</a>
+  <a href="#atelier">L'atelier</a>
+  <a href="#sejour">Le séjour</a>
+  <a href="#cuisine">Cuisine</a>
+  <a href="#equipements">Équipements</a>
+  <a href="#tarifs">Tarifs</a>
+  <a href="#region">La région</a>
+  <a href="#calendrier">Disponibilités</a>
+  <a href="#contact">Contact</a>
+  <span class="langues">
+    <b>FR</b> · <a href="en.html">EN</a> · <a href="de.html">DE</a> · <a href="nl.html">NL</a> · <a href="ja.html">JA</a>
+  </span>
+</nav>
+
+<main>
+
+  <!-- ============ LA MAISON ============ -->
+  <section id="maison">
+    <h2>La maison</h2>
+    <p class="lead">Juchée sur son promontoire au cœur de la Lomagne gersoise (Gers, Occitanie), notre maison de pierre vous ouvre ses portes pour un séjour hors du temps dans l'une des plus belles cités de Gascogne.</p>
+    <div class="deux-colonnes">
+      <div class="photo" style="min-height: 420px;">📷 Photo principale du site (fichier : WhatsApp Image 2026-11-03 at 16.20.44.jpeg)<br>Insérez : &lt;img src="images/principale.jpg" alt="Le salon lumineux de la maison des acanthes, meubles anciens et tableaux"&gt;<figcaption>Le salon, ses meubles anciens et sa lumière naturelle</figcaption></div>
+      <div>
+        <h3 style="font-size:1.25rem;">La maison des acanthes en bref</h3>
+        <ul class="caracteristiques">
+          <li>Surface : 120 m² — Cour privée avec table et chaises</li>
+          <li>2 chambres — 4 couchages</li>
+          <li>2 salles de bains</li>
+          <li>Capacité : jusqu'à 4 personnes</li>
+          <li>Animaux : acceptés 🐾</li>
+          <li>Garage privatif</li>
+          <li>Arrivée à partir de 16h — Départ avant 11h</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ GALERIE / CHAMBRES ============ -->
+  <section id="galerie">
+    <h2>Les chambres</h2>
+    <p class="lead">Deux chambres douillettes au charme ancien : lit double au mur décoré pour la première, lit en bois face à une cheminée en marbre sur sol en tomettes pour la seconde — poutres, tapis colorés et lumière naturelle à volonté.</p>
+    <div class="galerie">
+      <figure class="photo">
+        📷 Photo « Chambre 1 » (fichier : 20260509_175445.jpg)<br>Insérez : &lt;img src="images/chambre-1-a.jpg" alt="Chambre 1 — lit double et fauteuil"&gt;
+        <figcaption>Chambre 1 — lit double, fauteuil et grand miroir</figcaption>
+      </figure>
+      <figure class="photo">
+        📷 Photo « Chambre 1 » (fichier : 20260509_175932.jpg)<br>Insérez : &lt;img src="images/chambre-1-b.jpg" alt="Chambre 1 — lit double et mur rouge décoré"&gt;
+        <figcaption>Chambre 1 — coin nuit, cadres et touche de rouge</figcaption>
+      </figure>
+      <figure class="photo">
+        📷 Photo « Chambre 2 » (fichier : ch 2.jpeg)<br>Insérez : &lt;img src="images/chambre-2-a.jpg" alt="Chambre 2 — lit vintage en métal, poutres apparentes"&gt;
+        <figcaption>Chambre 2 — lit en métal vintage sous poutres apparentes</figcaption>
+      </figure>
+      <figure class="photo">
+        📷 Photo « Chambre 2 » (fichier : WhatsApp Image 2026-11-03 at 16.21.11 (3).jpeg)<br>Insérez : &lt;img src="images/chambre-2-b.jpg" alt="Chambre 2 — lit en bois, cheminée en marbre, tomettes"&gt;
+        <figcaption>Chambre 2 — lit en bois et cheminée en marbre, sol en tomettes</figcaption>
+      </figure>
+      <figure class="photo">
+        📷 Photo « Chambre 2 » (fichier : WhatsApp Image 2026-11-03 at 16.21.11 (6).jpeg)<br>Insérez : &lt;img src="images/chambre-2-c.jpg" alt="Chambre 2 — lit simple et chaise ancienne près de la fenêtre"&gt;
+        <figcaption>Chambre 2 — coin nuit lumineux et chaise ancienne</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ============ SÉJOUR ============ -->
+  <section id="sejour">
+    <h2>Le séjour</h2>
+    <p class="lead">Le cœur battant de la maison : un salon lumineux tout en pierre et en tomettes, avec son canapé vert, ses fauteuils d'époque et sa cheminée en stuc, ornée des fameux motifs d'acanthes. Une table ronde pour les repas, des livres, des vinyles et des jeux de société pour les soirées tranquilles.</p>
+    <div class="galerie">
+      <figure class="photo">
+        📷 Photo « Séjour » (fichier : WhatsApp Image 2026-11-03 at 16.20.01.jpeg)<br>Insérez : &lt;img src="images/sejour-1.jpg" alt="Salon — canapé vert, fauteuils, murs en pierre apparente"&gt;
+        <figcaption>Le salon — canapé vert et murs en pierre apparente</figcaption>
+      </figure>
+      <figure class="photo">
+        📷 Photo « Séjour » (fichier : WhatsApp Image 2026-11-03 at 16.20.35.jpeg)<br>Insérez : &lt;img src="images/sejour-2.jpg" alt="Salon — cheminée en stuc aux motifs d'acanthes, poutres et fauteuils"&gt;
+        <figcaption>La cheminée en stuc aux motifs d'acanthes, poutres et fauteuils d'époque</figcaption>
+      </figure>
+      <figure class="photo">
+        📷 Photo « Séjour » (fichier : WhatsApp Image 2026-11-03 at 16.19.25.jpeg)<br>Insérez : &lt;img src="images/sejour-3.jpg" alt="Séjour — table ronde pour les repas, buffet et cheminée"&gt;
+        <figcaption>Table ronde pour les repas, buffet ancien et fenêtres à petits carreaux</figcaption>
+      </figure>
+      <figure class="photo">
+        📷 Photo « Séjour » (fichier : WhatsApp Image 2026-11-03 at 16.20.09.jpeg)<br>Insérez : &lt;img src="images/sejour-4.jpg" alt="Coin lecture — fauteuil, coffre en bois et lampe"&gt;
+        <figcaption>Le coin lecture — fauteuil, coffre en bois et lampe rustique</figcaption>
+      </figure>
+      <figure class="photo">
+        📷 Photo « Séjour » (fichier : WhatsApp Image 2026-11-03 at 16.20.03.jpeg)<br>Insérez : &lt;img src="images/sejour-5.jpg" alt="Détail — livres, vinyles et lampe en céramique bleue"&gt;
+        <figcaption>Livres, vinyles et lampe en céramique bleue</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ============ SALLES DE BAIN ============ -->
+  <section id="sdbs">
+    <h2>Les salles de bain</h2>
+    <p class="lead">Deux salles de bain soignées : une douche à l'italienne avec double vasque et miroir lumineux, et une seconde salle d'eau éclairée par une fenêtre à vitraux colorés — une touche d'art dans la maison.</p>
+    <div class="galerie">
+      <figure class="photo">
+        📷 Photo « Salle de bain 1 » (fichier : WhatsApp Image 2026-11-03 at 16.20.45.jpeg)<br>Insérez : &lt;img src="images/sdb-1.jpg" alt="Salle de bain — douche à l'italienne et double vasque"&gt;
+        <figcaption>Salle de bain 1 — douche à l'italienne et double vasque</figcaption>
+      </figure>
+      <figure class="photo">
+        📷 Photo « Salle de bain 2 » (fichier : sdb 2.jpeg)<br>Insérez : &lt;img src="images/sdb-2.jpg" alt="Salle de bain 2 — douche, WC et fenêtre à vitraux colorés"&gt;
+        <figcaption>Salle de bain 2 — sa fenêtre à vitraux colorés</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ============ ATELIER ============ -->
+  <section id="atelier" style="background: var(--vert-clair);">
+    <h2>Le petit atelier</h2>
+    <p class="lead">Un coin dédié à la créativité et à la quiétude : bureau en bois, chevalet et pinceaux, baigné de lumière. Idéal pour télétravailler, écrire ou se laisser tenter par l'aquarelle.</p>
+    <div class="galerie">
+      <figure class="photo">
+        📷 Photo « Petit atelier » (fichier : WhatsApp Image 2026-11-03 at 16.20.56.jpeg)<br>Insérez : &lt;img src="images/atelier.jpg" alt="Petit atelier — bureau en bois, chevalet et peinture abstraite"&gt;
+        <figcaption>Le petit atelier — chevalet, pinceaux et lumière naturelle</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ============ CUISINE ============ -->
+  <section id="cuisine" style="background: var(--sable);">
+    <h2>La cuisine</h2>
+    <p class="lead">Une cuisine de caractère avec ses murs en pierre apparente, son sol en tomettes et ses meubles en bois : four moderne, plaques à gaz, évier en céramique et machine à café pour bien commencer les matinées.</p>
+    <div class="galerie">
+      <figure class="photo">
+        📷 Photo « Cuisine » (fichier : WhatsApp Image 2026-11-03 at 16.20.40 (1).jpeg)<br>Insérez : &lt;img src="images/cuisine-1.jpg" alt="Cuisine — meubles en bois, évier en céramique, four et plaques à gaz"&gt;
+        <figcaption>Cuisine — évier en céramique, four et plaques à gaz</figcaption>
+      </figure>
+      <figure class="photo">
+        📷 Photo « Cuisine » (fichier : WhatsApp Image 2026-11-03 at 16.20.41.jpeg)<br>Insérez : &lt;img src="images/cuisine-2.jpg" alt="Cuisine — plan de travail en bois, machine à café, cheminée décorée"&gt;
+        <figcaption>Cuisine — coin café avec sa cheminée décorée</figcaption>
+      </figure>
+      <figure class="photo">
+        📷 Photo « Cuisine » (fichier : WhatsApp Image 2026-11-03 at 16.19.58.jpeg)<br>Insérez : &lt;img src="images/cuisine-3.jpg" alt="Cuisine — évier, étagères et mur carrelé à motifs"&gt;
+        <figcaption>Cuisine — étagères, bocaux et carrelage à motifs</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ============ COUR ============ -->
+  <section id="cour">
+    <h2>La cour</h2>
+    <p class="lead">Un petit paradis clos entre murs de pierre : rosiers, puits ancien et coin repas pour savourer le soleil gascon au calme.</p>
+    <div class="galerie">
+      <figure class="photo">
+        📷 Photo « Cour » (fichier : WhatsApp Image 2026-11-03 at 16.19.57.jpeg)<br>Insérez : &lt;img src="images/cour-1.jpg" alt="Cour — table et chaises face au puits ancien"&gt;
+        <figcaption>Table et chaises face au puits ancien</figcaption>
+      </figure>
+      <figure class="photo">
+        📷 Photo « Cour » (fichier : WhatsApp Image 2026-11-03 at 16.21.09 (1).jpeg)<br>Insérez : &lt;img src="images/cour-2.jpg" alt="Cour — rosiers, murs en pierre et chaises en métal"&gt;
+        <figcaption>Rosiers et murs en pierre, ambiance de fin de journée</figcaption>
+      </figure>
+      <figure class="photo">
+        📷 Photo « Cour » (fichier : WhatsApp Image 2026-11-03 at 16.19.50.jpeg)<br>Insérez : &lt;img src="images/cour-3.jpg" alt="Cour — coin repas avec table blanche et chaises à coussins rayés"&gt;
+        <figcaption>Le coin repas, coussins rayés et lumière du Sud-Ouest</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ============ EQUIPEMENTS ============ -->
+  <section id="equipements" style="background: var(--sable);">
+    <h2>Équipements &amp; confort</h2>
+    <div class="grille-equip">
+      <div class="equip"><b>📶 Wi-Fi</b>Fibre haute vitesse, idéal pour télétravailler</div>
+      <div class="equip"><b>🍳 Cuisine de caractère</b>Pierre apparente, tomettes, four, plaques à gaz, machine à café</div>
+      <div class="equip"><b>🧺 Lave-linge</b>Draps et serviettes fournis</div>
+      <div class="equip"><b>🌳 Cour privée</b>Table et chaises, rosiers et puits ancien — repas en plein air</div>
+      <div class="equip"><b>🚗 Garage</b>Garage privatif pour votre véhicule</div>
+      <div class="equip"><b>🐾 Animaux acceptés</b>Vos compagnons sont les bienvenus</div>
+      <div class="equip"><b>👶 Equipement bébé</b>Lit, chaise haute sur demande</div>
+    </div>
+  </section>
+
+  <!-- ============ TARIFS ============ -->
+  <section id="tarifs">
+    <h2>Tarifs</h2>
+    <p class="lead">Tarifs tout compris : pas de frais de ménage, pas de surprise. Contactez-moi pour des durées différentes.</p>
+    <table class="tarifs">
+      <tr><th>Période</th><th>Dates</th><th>La nuit</th><th>La semaine (7 nuits)</th></tr>
+      <tr><td>Basse saison</td><td>Sauf juillet, août et fêtes de fin d'année</td><td>140 €</td><td>840 €</td></tr>
+      <tr><td>Haute saison</td><td>Juillet, août et du 15 décembre au 10 janvier</td><td>160 €</td><td>960 €</td></tr>
+    </table>
+    <p style="text-align:center; margin-top:26px; font-size:1.02rem; background:#fdf6ec; border:1px solid #e8d9c0; border-radius:12px; padding:16px 22px;"><b>Services à la carte (en supplément) :</b> activités sur mesure dans la région — liste sur demande — et allers-retours vers les gares et aéroports environnants.</p>
+  </section>
+
+  <!-- ============ LA RÉGION ============ -->
+  <section id="region" style="background: var(--vert-clair);">
+    <h2>La région — Lectoure et la Gascogne</h2>
+    <p class="lead">Capitale du Haut-Armagnac, Lectoure est classée parmi les « Plus Beaux Détours de France » et labellisée Cittaslow : une cité de remparts, de jardins et de fontaines, où le temps s'écoule au rythme gascon.</p>
+    <div class="cartes">
+      <div class="carte"><h3>🏰 À visiter à Lectoure</h3><p>La cathédrale gothique Saint-Gervais et son Musée d'Art Sacré, le château des Comtes d'Armagnac, les remparts et leurs tours médiévales (dont la fameuse Tour d'Albinhac), le musée Archéologique et l'Atelier du Bleu de pastel — le « pays de Cocagne » vous attend.</p></div>
+      <div class="carte"><h3>💧 Thermes &amp; bien-être</h3><p>Lectoure est une ville d'eau : son centre thermal, installé dans un ancien hôpital du XVII<sup>e</sup> siècle, est l'endroit rêvé pour se ressourcer entre deux visites.</p></div>
+      <div class="carte"><h3>🥾 À découvrir autour</h3><p>Les bastides et villages de la Lomagne, le château de Lavardens, La Romieu et son cloître, Condom, Auch et sa cathédrale, les collines de l'Armagnac et leurs distilleries.</p></div>
+      <div class="carte"><h3>🍷 Gastronomie</h3><p>Foie gras, magret, melons du Gers, armagnac et vins de Gascogne : marchés locaux et tables gasconnes à quelques minutes de la maison.</p></div>
+      <div class="carte"><h3>🎵 Événements</h3><p>L'Été Photographique de Lectoure (juillet-août), Jazz in Marciac, le festival de country music de Mirande, brocantes et marchés gourmands d'été.</p></div>
+      <div class="carte"><h3>☀️ Cadre de vie</h3><p>Ciel bleu du Sud-Ouest, collines vallonnées, routes ombragées : idéal pour le vélo, les balades et les amateurs de lenteur — la douceur gasconne à l'état pur.</p></div>
+    </div>
+  </section>
+
+  <!-- ============ CALENDRIER ============ -->
+  <section id="calendrier">
+    <h2>Disponibilités</h2>
+    <p class="lead">Les dates en orange sont déjà réservées. Les dates en vert sont disponibles à la location.</p>
+    <div class="cal-wrap">
+      <div class="cal-entete">
+        <button class="cal-nav" id="moisPrec" aria-label="Mois précédent">‹</button>
+        <h3 id="titreMois"></h3>
+        <button class="cal-nav" id="moisSuiv" aria-label="Mois suivant">›</button>
+      </div>
+      <div class="cal-jours"><span>Lun</span><span>Mar</span><span>Mer</span><span>Jeu</span><span>Ven</span><span>Sam</span><span>Dim</span></div>
+      <div class="cal-grille" id="grilleCal"></div>
+      <div class="cal-legende">
+        <span class="leg-libre">Disponible</span>
+        <span class="leg-reserve">Réservé</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CONTACT ============ -->
+  <section id="contact" style="background: var(--sable);">
+    <h2>Contact &amp; réservation</h2>
+    <p class="lead">Une question, une demande de devis ? Écrivez-moi, je réponds en général sous 24 h.</p>
+    <form onsubmit="event.preventDefault();
+      const sujet = encodeURIComponent('Demande de réservation — La maison des acanthes');
+      const corps = encodeURIComponent('Nom : ' + document.getElementById('nom').value +
+        '\\nE-mail : ' + document.getElementById('email').value +
+        '\\nArrivée : ' + document.getElementById('arrivee').value +
+        '\\nDépart : ' + document.getElementById('depart').value +
+        '\\nPersonnes : ' + document.getElementById('pers').value +
+        '\\n\\nMessage :\\n' + document.getElementById('message').value);
+      window.location.href = 'mailto:lamaisonmedievalelectoure@gmail.com?subject=' + sujet + '&body=' + corps;">
+      <div class="form-2col">
+        <div><label for="nom">Nom</label><input id="nom" required placeholder="Votre nom" /></div>
+        <div><label for="email">E-mail</label><input id="email" type="email" required placeholder="vous@exemple.fr" /></div>
+      </div>
+      <div class="form-2col">
+        <div><label for="arrivee">Date d'arrivée souhaitée</label><input id="arrivee" type="date" /></div>
+        <div><label for="depart">Date de départ</label><input id="depart" type="date" /></div>
+      </div>
+      <div><label for="pers">Nombre de personnes</label><select id="pers"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8+</option></select></div>
+      <div><label for="message">Message</label><textarea id="message" rows="5" placeholder="Parlez-moi de votre projet de séjour…"></textarea></div>
+      <button class="btn" type="submit">Envoyer ma demande</button>
+    </form>
+    <p class="note-contact">📍 Lectoure (Gers, Occitanie) &nbsp;·&nbsp; 📞 Guillaume Sers : +33 6 63 58 45 54 &nbsp;·&nbsp; 📞 Caroline Sers : +33 6 09 40 26 35 &nbsp;·&nbsp; ✉️ <a href="mailto:lamaisonmedievalelectoure@gmail.com">lamaisonmedievalelectoure@gmail.com</a></p>
+  </section>
+
+</main>
+
+<footer>
+  <p>© 2026 La maison des acanthes — Location saisonnière à Lectoure (Gers, Occitanie)</p>
+  <p style="margin-top:6px;">[Mentions légales · Conditions d'annulation · Caution]</p>
+</footer>
+
+<script>
+  // ====== RÉSERVATIONS : modifiez ici vos périodes occupées ======
+  // Exemples ci-dessous au format "AAAA-MM-JJ" — supprimez-les et ajoutez vos vraies réservations.
+  const RESERVATIONS = [
+    { debut: "2026-12-19", fin: "2026-12-26" },
+    { debut: "2027-02-06", fin: "2027-02-13" },
+  ];
+
+  const JOUR_MS = 86400000;
+  const aujourdhui = new Date(); aujourdhui.setHours(0,0,0,0);
+  let curseur = new Date(aujourdhui.getFullYear(), aujourdhui.getMonth(), 1);
+  const MOIS = ["Janvier","Février","Mars","Avril","Mai","Juin","Juillet","Août","Septembre","Octobre","Novembre","Décembre"];
+
+  function estReservee(d) {
+    const t = d.getTime();
+    return RESERVATIONS.some(r => {
+      const debut = new Date(r.debut + "T00:00:00").getTime();
+      const fin = new Date(r.fin + "T00:00:00").getTime();
+      return t >= debut && t <= fin;
+    });
+  }
+
+  function afficherMois() {
+    document.getElementById("titreMois").textContent = MOIS[curseur.getMonth()] + " " + curseur.getFullYear();
+    const grille = document.getElementById("grilleCal");
+    grille.innerHTML = "";
+    const nbJours = new Date(curseur.getFullYear(), curseur.getMonth() + 1, 0).getDate();
+    const premierJour = (new Date(curseur.getFullYear(), curseur.getMonth(), 1).getDay() + 6) % 7; // lundi = 0
+    for (let i = 0; i < premierJour; i++) {
+      grille.insertAdjacentHTML("beforeend", '<span class="cal-jour vide"></span>');
+    }
+    for (let j = 1; j <= nbJours; j++) {
+      const d = new Date(curseur.getFullYear(), curseur.getMonth(), j);
+      let cls = "cal-jour";
+      if (d < aujourdhui) cls += " passe";
+      else if (estReservee(d)) cls += " reserve";
+      else cls += " libre";
+      grille.insertAdjacentHTML("beforeend", '<span class="' + cls + '">' + j + "</span>");
+    }
+  }
+
+  document.getElementById("moisPrec").onclick = () => {
+    curseur = new Date(curseur.getFullYear(), curseur.getMonth() - 1, 1);
+    afficherMois();
+  };
+  document.getElementById("moisSuiv").onclick = () => {
+    curseur = new Date(curseur.getFullYear(), curseur.getMonth() + 1, 1);
+    afficherMois();
+  };
+  afficherMois();
+</script>
+</body>
+</html>

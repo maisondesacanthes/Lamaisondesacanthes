@@ -1,0 +1,437 @@
+
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>アカンサスの家（La Maison des Acanthes）— フランス・ガスコーニュ地方の貸し別荘</title>
+<style>
+  :root {
+    --vert-fonce: #2f5d50;
+    --vert-clair: #e8f2ee;
+    --sable: #f6f1e7;
+    --terre: #c17a4f;
+    --texte: #2b2b2b;
+    --gris: #6b7280;
+    font-family: "Hiragino Mincho ProN", "Yu Mincho", Georgia, serif;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { color: var(--texte); background: #fff; line-height: 1.9; }
+  h1, h2, h3 { font-family: "Hiragino Mincho ProN", "Yu Mincho", Georgia, serif; color: var(--vert-fonce); }
+  a { color: var(--vert-fonce); }
+
+  .hero {
+    background: linear-gradient(160deg, #2f5d50 0%, #1f3f36 100%);
+    color: #fff; text-align: center; padding: 90px 20px 100px;
+  }
+  .hero h1 { color: #fff; font-size: clamp(1.8rem, 5vw, 3rem); margin-bottom: 14px; letter-spacing: 2px; }
+  .hero p { font-size: 1.05rem; max-width: 640px; margin: 0 auto 30px; opacity: .92; }
+  .btn {
+    display: inline-block; background: var(--terre); color: #fff; text-decoration: none;
+    padding: 14px 34px; border-radius: 40px; font-size: 1rem;
+    font-family: system-ui, sans-serif; transition: background .2s;
+  }
+  .btn:hover { background: #a8653f; }
+  .btn.secondaire { background: transparent; border: 2px solid #fff; margin-left: 10px; }
+  .btn.secondaire:hover { background: rgba(255,255,255,.12); }
+
+  nav {
+    position: sticky; top: 0; z-index: 10; background: #fff;
+    box-shadow: 0 2px 10px rgba(0,0,0,.08);
+    display: flex; justify-content: center; gap: 6px; flex-wrap: wrap; padding: 12px;
+    font-family: system-ui, sans-serif;
+  }
+  nav a { text-decoration: none; padding: 8px 12px; border-radius: 20px; font-size: .9rem; color: var(--texte); }
+  nav a:hover { background: var(--vert-clair); color: var(--vert-fonce); }
+  nav .langues { padding: 8px 12px; font-size: .9rem; font-family: system-ui, sans-serif; color: var(--gris); }
+  nav .langues a { color: var(--vert-fonce); padding: 0; }
+  nav .langues a:hover { background: none; text-decoration: underline; }
+
+  main { max-width: 1080px; margin: 0 auto; padding: 0 22px; }
+  section { padding: 70px 0; }
+  section h2 { font-size: 1.8rem; margin-bottom: 26px; text-align: center; }
+  section h2::after { content: ""; display: block; width: 60px; height: 3px; background: var(--terre); margin: 12px auto 0; border-radius: 2px; }
+  .lead { text-align: center; max-width: 720px; margin: 0 auto 40px; color: var(--gris); font-size: 1.02rem; }
+
+  .deux-colonnes { display: flex; gap: 46px; align-items: flex-start; flex-wrap: wrap; }
+  .deux-colonnes > div { flex: 1 1 340px; }
+  .photo {
+    border-radius: 14px; overflow: hidden; box-shadow: 0 4px 18px rgba(0,0,0,.09);
+    background: var(--sable); min-height: 220px; position: relative;
+    display: flex; align-items: center; justify-content: center; text-align: center;
+    color: #8a7c60; font-style: italic; padding: 18px;
+  }
+  .photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .photo figcaption {
+    position: absolute; bottom: 0; left: 0; right: 0;
+    background: linear-gradient(transparent, rgba(0,0,0,.65)); color: #fff;
+    padding: 26px 16px 12px; font-family: system-ui, sans-serif; font-size: .85rem; text-align: left;
+  }
+  .caracteristiques { list-style: none; margin-top: 18px; }
+  .caracteristiques li { padding: 11px 0 11px 32px; border-bottom: 1px solid #eee; position: relative; }
+  .caracteristiques li::before { content: "✦"; position: absolute; left: 4px; color: var(--terre); }
+
+  .grille-equip { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px; margin-top: 30px; }
+  .equip { background: var(--vert-clair); border-radius: 12px; padding: 16px 18px; font-family: system-ui, sans-serif; font-size: .92rem; }
+  .equip b { color: var(--vert-fonce); display: block; margin-bottom: 4px; }
+
+  table.tarifs { width: 100%; border-collapse: collapse; font-family: system-ui, sans-serif; }
+  table.tarifs th, table.tarifs td { padding: 14px 12px; text-align: center; border-bottom: 1px solid #e5e5e5; }
+  table.tarifs th { background: var(--vert-fonce); color: #fff; }
+  table.tarifs tr:nth-child(even) td { background: #faf9f6; }
+
+  .cartes { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 22px; margin-top: 30px; }
+  .carte {
+    background: #fff; border-radius: 14px; padding: 26px 22px;
+    box-shadow: 0 4px 18px rgba(0,0,0,.07); border-top: 4px solid var(--terre);
+  }
+  .carte h3 { margin-bottom: 10px; font-size: 1.1rem; }
+  .carte p { color: var(--gris); font-size: .92rem; }
+
+  .galerie { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 22px; margin-top: 30px; }
+
+  .cal-wrap { max-width: 460px; margin: 0 auto; background: #fff; border-radius: 16px; box-shadow: 0 4px 18px rgba(0,0,0,.08); padding: 26px; }
+  .cal-entete { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; font-family: system-ui, sans-serif; }
+  .cal-entete h3 { font-size: 1.1rem; }
+  .cal-nav { background: var(--vert-clair); border: none; width: 38px; height: 38px; border-radius: 50%; cursor: pointer; font-size: 1.1rem; color: var(--vert-fonce); }
+  .cal-nav:hover { background: #d5e6df; }
+  .cal-jours, .cal-grille { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; text-align: center; }
+  .cal-jours { font-family: system-ui, sans-serif; font-size: .78rem; color: var(--gris); margin-bottom: 8px; font-weight: 600; }
+  .cal-jour { padding: 9px 0; border-radius: 8px; font-family: system-ui, sans-serif; font-size: .92rem; }
+  .cal-jour.vide { visibility: hidden; }
+  .cal-jour.passe { color: #ccc; }
+  .cal-jour.libre { background: var(--vert-clair); color: var(--vert-fonce); }
+  .cal-jour.reserve { background: #f3dcd0; color: #b05e38; text-decoration: line-through; }
+  .cal-legende { display: flex; gap: 20px; justify-content: center; margin-top: 18px; font-family: system-ui, sans-serif; font-size: .85rem; color: var(--gris); }
+  .cal-legende span::before { content: ""; display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
+  .leg-libre::before { background: var(--vert-clair); border: 1px solid var(--vert-fonce); }
+  .leg-reserve::before { background: #f3dcd0; border: 1px solid #b05e38; }
+
+  form { max-width: 560px; margin: 0 auto; font-family: system-ui, sans-serif; display: grid; gap: 16px; }
+  label { font-weight: 600; font-size: .95rem; color: var(--vert-fonce); }
+  input, textarea, select {
+    width: 100%; padding: 12px 14px; border: 1px solid #d8d3c8; border-radius: 10px;
+    font: inherit; background: #fdfcf9;
+  }
+  input:focus, textarea:focus { outline: 2px solid var(--vert-clair); border-color: var(--vert-fonce); }
+  .form-2col { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  form .btn { border: none; cursor: pointer; justify-self: center; }
+  .note-contact { text-align: center; margin-top: 22px; color: var(--gris); font-size: .95rem; }
+
+  footer {
+    background: var(--vert-fonce); color: #e6efeb; text-align: center;
+    padding: 34px 20px; margin-top: 60px; font-family: system-ui, sans-serif; font-size: .9rem;
+  }
+  footer a { color: #fff; }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <h1>アカンサスの家</h1>
+  <p>レクトゥール、ジェール県、オクシタニー地方 —「ガスコーニュのアクロポリス」と呼ばれる中世の城壁都市で、石造りの趣ある一軒家。温泉と南仏のゆったりした暮らしをご堪能ください。</p>
+  <a class="btn" href="#contact">予約・お問い合わせ</a>
+  <a class="btn secondaire" href="#calendrier">空き状況を見る</a>
+</header>
+
+<nav>
+  <a href="#maison">この家について</a>
+  <a href="#galerie">寝室</a>
+  <a href="#sdbs">バスルーム</a>
+  <a href="#atelier">アトリエ</a>
+  <a href="#sejour">リビング</a>
+  <a href="#cuisine">キッチン</a>
+  <a href="#equipements">設備</a>
+  <a href="#tarifs">料金</a>
+  <a href="#region">この地方</a>
+  <a href="#calendrier">空き状況</a>
+  <a href="#contact">お問い合わせ</a>
+  <span class="langues">
+    <a href="index.html">FR</a> · <a href="en.html">EN</a> · <a href="de.html">DE</a> · <a href="nl.html">NL</a> · <b>JA</b>
+  </span>
+</nav>
+
+<main>
+
+  <section id="maison">
+    <h2>この家について</h2>
+    <p class="lead">ジェール県ロマーニュ地方の丘の上に立つ、石造りの我が家がお客様を歓迎します。ガスコーニュで最も美しい街のひとつ、レクトゥールでの忘れられない滞在をお約束します。</p>
+    <div class="deux-colonnes">
+      <div class="photo" style="min-height: 420px;">
+        📷 サイトのメイン写真（ファイル：WhatsApp Image 2026-11-03 at 16.20.44.jpeg）<br>挿入：&lt;img src="images/principale.jpg" alt="アカンサスの家の明るいリビング、アンティークな家具と絵画"&gt;
+        <figcaption>リビング — アンティークな家具と自然光</figcaption>
+      </div>
+      <div>
+        <h3 style="font-size:1.2rem;">アカンサスの家 概要</h3>
+        <ul class="caracteristiques">
+          <li>床面積：120 m² — テーブルと椅子のあるプライベート中庭</li>
+          <li>寝室2室 — 4名まで宿泊可能</li>
+          <li>バスルーム2室</li>
+          <li>定員：最大4名</li>
+          <li>ペット：歓迎 🐾</li>
+          <li>専用ガレージ</li>
+          <li>チェックイン16時以降 — チェックアウト11時まで</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="galerie">
+    <h2>寝室</h2>
+    <p class="lead">昔ながらの趣のある快適な寝室が2室。1室目は飾り壁の前のダブルベッド、2室目はテラコッタの床に大理石の暖炉を臨む木製ベッド — 梁と色とりどりの絨毯、たっぷりの自然光。</p>
+    <div class="galerie">
+      <figure class="photo">
+        📷 写真「寝室1」（ファイル：20260509_175445.jpg）<br>挿入：&lt;img src="images/chambre-1-a.jpg" alt="寝室1 — ダブルベッドとアームチェア"&gt;
+        <figcaption>寝室1 — ダブルベッド、アームチェア、大きな鏡</figcaption>
+      </figure>
+      <figure class="photo">
+        📷 写真「寝室1」（ファイル：20260509_175932.jpg）<br>挿入：&lt;img src="images/chambre-1-b.jpg" alt="寝室1 — ダブルベッドと赤い飾り壁"&gt;
+        <figcaption>寝室1 — ナイトコーナー、額と赤のアクセント</figcaption>
+      </figure>
+      <figure class="photo">
+        📷 写真「寝室2」（ファイル：ch 2.jpeg）<br>挿入：&lt;img src="images/chambre-2-a.jpg" alt="寝室2 — ヴィンテージの金属ベッド、見える梁"&gt;
+        <figcaption>寝室2 — 梁の下のヴィンテージ金属ベッド</figcaption>
+      </figure>
+      <figure class="photo">
+        📷 写真「寝室2」（ファイル：WhatsApp Image 2026-11-03 at 16.21.11 (3).jpeg）<br>挿入：&lt;img src="images/chambre-2-b.jpg" alt="寝室2 — 木製ベッド、大理石の暖炉、テラコッタ"&gt;
+        <figcaption>寝室2 — 木製ベッドと大理石の暖炉、テラコッタの床</figcaption>
+      </figure>
+      <figure class="photo">
+        📷 写真「寝室2」（ファイル：WhatsApp Image 2026-11-03 at 16.21.11 (6).jpeg）<br>挿入：&lt;img src="images/chambre-2-c.jpg" alt="寝室2 — シングルベッドと窓辺の古い椅子"&gt;
+        <figcaption>寝室2 — 明るいナイトコーナーとアンティークの椅子</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="sejour">
+    <h2>リビング</h2>
+    <p class="lead">家の心臓部：石とテラコッタの明るいリビング。緑のソファ、時代物のアームチェア、アカンサス模様のスタッコの暖炉。食事には丸いテーブル、静かな夜には本とレコードとボードゲームをどうぞ。</p>
+    <div class="galerie">
+      <figure class="photo">
+        📷 写真「リビング」（ファイル：WhatsApp Image 2026-11-03 at 16.20.01.jpeg）<br>挿入：&lt;img src="images/sejour-1.jpg" alt="リビング — 緑のソファ、アームチェア、石の壁"&gt;
+        <figcaption>リビング — 緑のソファと石の壁</figcaption>
+      </figure>
+      <figure class="photo">
+        📷 写真「リビング」（ファイル：WhatsApp Image 2026-11-03 at 16.20.35.jpeg）<br>挿入：&lt;img src="images/sejour-2.jpg" alt="リビング — アカンサス模様のスタッコの暖炉、梁とアームチェア"&gt;
+        <figcaption>アカンサス模様のスタッコの暖炉、梁、時代物のアームチェア</figcaption>
+      </figure>
+      <figure class="photo">
+        📷 写真「リビング」（ファイル：WhatsApp Image 2026-11-03 at 16.19.25.jpeg）<br>挿入：&lt;img src="images/sejour-3.jpg" alt="リビング — 丸いダイニングテーブル、ビュッフェ、暖炉"&gt;
+        <figcaption>食事用の丸テーブル、アンティークのビュッフェ、小さな格子窓</figcaption>
+      </figure>
+      <figure class="photo">
+        📷 写真「リビング」（ファイル：WhatsApp Image 2026-11-03 at 16.20.09.jpeg）<br>挿入：&lt;img src="images/sejour-4.jpg" alt="読書コーナー — アームチェア、木の箱、ランプ"&gt;
+        <figcaption>読書コーナー — アームチェア、木のチェスト、素朴なランプ</figcaption>
+      </figure>
+      <figure class="photo">
+        📷 写真「リビング」（ファイル：WhatsApp Image 2026-11-03 at 16.20.03.jpeg）<br>挿入：&lt;img src="images/sejour-5.jpg" alt="ディテール — 本、レコード、青い陶器のランプ"&gt;
+        <figcaption>本、レコード、青い陶器のランプ</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="sdbs">
+    <h2>バスルーム</h2>
+    <p class="lead">丁寧に整えられたバスルームが2室。洗面台が2つのシャワールームと照明付きミラー、そして2室目は色鮮やかなステンドグラスの窓から光が差します — 家の中のアートなひとこま。</p>
+    <div class="galerie">
+      <figure class="photo">
+        📷 写真「バスルーム1」（ファイル：WhatsApp Image 2026-11-03 at 16.20.45.jpeg）<br>挿入：&lt;img src="images/sdb-1.jpg" alt="バスルーム — シャワーとダブル洗面台"&gt;
+        <figcaption>バスルーム1 — シャワーとダブル洗面台</figcaption>
+      </figure>
+      <figure class="photo">
+        📷 写真「バスルーム2」（ファイル：sdb 2.jpeg）<br>挿入：&lt;img src="images/sdb-2.jpg" alt="バスルーム2 — シャワー、トイレ、ステンドグラスの窓"&gt;
+        <figcaption>バスルーム2 — 色鮮やかなステンドグラスの窓</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="atelier" style="background: var(--vert-clair);">
+    <h2>小さなアトリエ</h2>
+    <p class="lead">創造性と静けさのための空間：木のデスク、イーゼルと筆、光に満ちた空間です。リモートワーク、執筆、水彩画に最適です。</p>
+    <div class="galerie">
+      <figure class="photo">
+        📷 写真「小さなアトリエ」（ファイル：WhatsApp Image 2026-11-03 at 16.20.56.jpeg）<br>挿入：&lt;img src="images/atelier.jpg" alt="小さなアトリエ — 木のデスク、イーゼル、抽象画"&gt;
+        <figcaption>小さなアトリエ — イーゼル、筆、自然光</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="cuisine" style="background: var(--sable);">
+    <h2>キッチン</h2>
+    <p class="lead">石の壁、テラコッタの床、木の家具が魅力のキッチン：モダンなオーブン、ガスコンロ、陶器のシンク、そしてコーヒーマシンで朝を気持ちよく始められます。</p>
+    <div class="galerie">
+      <figure class="photo">
+        📷 写真「キッチン」（ファイル：WhatsApp Image 2026-11-03 at 16.20.40 (1).jpeg）<br>挿入：&lt;img src="images/cuisine-1.jpg" alt="キッチン — 木の家具、陶器のシンク、オーブン、ガスコンロ"&gt;
+        <figcaption>キッチン — 陶器のシンク、オーブン、ガスコンロ</figcaption>
+      </figure>
+      <figure class="photo">
+        📷 写真「キッチン」（ファイル：WhatsApp Image 2026-11-03 at 16.20.41.jpeg）<br>挿入：&lt;img src="images/cuisine-2.jpg" alt="キッチン — 木のワークトップ、コーヒーマシン、飾られた暖炉"&gt;
+        <figcaption>キッチン — 飾り暖炉のあるコーヒーコーナー</figcaption>
+      </figure>
+      <figure class="photo">
+        📷 写真「キッチン」（ファイル：WhatsApp Image 2026-11-03 at 16.19.58.jpeg）<br>挿入：&lt;img src="images/cuisine-3.jpg" alt="キッチン — シンク、棚、模様のタイル壁"&gt;
+        <figcaption>キッチン — 棚、瓶、模様のあるタイル</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="cour">
+    <h2>中庭</h2>
+    <p class="lead">石壁に囲まれた小さな楽園：バラの茂み、古い井戸、そして屋外ダイニング。ガスコーニュの太陽の下、ゆったりとお過ごしいただけます。</p>
+    <div class="galerie">
+      <figure class="photo">
+        📷 写真「中庭」（ファイル：WhatsApp Image 2026-11-03 at 16.19.57.jpeg）<br>挿入：&lt;img src="images/cour-1.jpg" alt="中庭 — 古い井戸の前のテーブルと椅子"&gt;
+        <figcaption>古い井戸の前のテーブルと椅子</figcaption>
+      </figure>
+      <figure class="photo">
+        📷 写真「中庭」（ファイル：WhatsApp Image 2026-11-03 at 16.21.09 (1).jpeg）<br>挿入：&lt;img src="images/cour-2.jpg" alt="中庭 — バラ、石壁、金属の椅子"&gt;
+        <figcaption>バラと石壁、夕方の雰囲気</figcaption>
+      </figure>
+      <figure class="photo">
+        📷 写真「中庭」（ファイル：WhatsApp Image 2026-11-03 at 16.19.50.jpeg）<br>挿入：&lt;img src="images/cour-3.jpg" alt="中庭 — 白いテーブルとストライプのクッションの椅子"&gt;
+        <figcaption>屋外ダイニング — ストライプのクッションと南西の光</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="equipements" style="background: var(--sable);">
+    <h2>設備・快適さ</h2>
+    <div class="grille-equip">
+      <div class="equip"><b>📶 Wi-Fi</b>高速光ファイバー、リモートワークに最適</div>
+      <div class="equip"><b>🍳 趣あるキッチン</b>石の壁、テラコッタ、オーブン、ガスコンロ、コーヒーマシン</div>
+      <div class="equip"><b>🧺 洗濯機</b>リネン・タオル付き</div>
+      <div class="equip"><b>🌳 プライベート中庭</b>テーブルと椅子、バラ、古い井戸 — 屋外食事を</div>
+      <div class="equip"><b>🚗 ガレージ</b>お車用の専用ガレージ</div>
+      <div class="equip"><b>🐾 ペット歓迎</b>大切な同伴者もどうぞ</div>
+      <div class="equip"><b>👶 ベビー用品</b>リクエストによりベビーベッド・ハイチェア</div>
+    </div>
+  </section>
+
+  <section id="tarifs">
+    <h2>料金</h2>
+    <p class="lead">全込み料金：清掃費なし、追加料金なし。別の滞在期間についてはお問い合わせください。</p>
+    <table class="tarifs">
+      <tr><th>シーズン</th><th>期間</th><th>1泊</th><th>1週間（7泊）</th></tr>
+      <tr><td>オフシーズン</td><td>7月・8月・年末年始を除く</td><td>140 €</td><td>840 €</td></tr>
+      <tr><td>ハイシーズン</td><td>7月、8月、12月15日〜1月10日</td><td>160 €</td><td>960 €</td></tr>
+    </table>
+    <p style="text-align:center; margin-top:26px; font-size:1.02rem; background:#fdf6ec; border:1px solid #e8d9c0; border-radius:12px; padding:16px 22px;"><b>オプションサービス（追加料金）：</b>この地方でのオーダーメイドのアクティビティ — リストはご依頼時にお渡しします — および周辺の鉄道駅・空港への送迎。</p>
+  </section>
+
+  <section id="region" style="background: var(--vert-clair);">
+    <h2>この地方 — レクトゥールとガスコーニュ</h2>
+    <p class="lead">オー・アルマニャックの中心地レクトゥールは「フランスの美しい回り道（Plus Beaux Détours de France）」に選ばれ、Cittaslow（スローシティ）の認定を受けた、城壁と庭園と泉の街。時間はガスコーニュの心地よいリズムで流れます。</p>
+    <div class="cartes">
+      <div class="carte"><h3>🏰 レクトゥールで訪れる</h3><p>ゴシック様式のサン・ジェルヴェ大聖堂と宗教美術館、アルマニャック伯の城、中世の塔が並ぶ城壁（名高いトゥール・ダルビニャックを含む）、考古学博物館、そして菘藍の青の工房 — 伝説の「豊穣の国」があなたを待っています。</p></div>
+      <div class="carte"><h3>💧 温泉とウェルネス</h3><p>レクトゥールは温泉の街。17世紀の旧病院にある温泉センターは、観光の合間に心身をリフレッシュする完璧な場所です。</p></div>
+      <div class="carte"><h3>🥾 周辺の見どころ</h3><p>ロマーニュ地方のバスティッド（城塞都市）や村々、ラヴァルダン城、回廊で知られるラ・ロミユー、コンドム、大聖堂のあるオッシュ、アルマニャックの丘と蒸留所。</p></div>
+      <div class="carte"><h3>🍷 グルメ</h3><p>フォアグラ、鴨胸肉（マグレ）、ジェール産メロン、アルマニャック、ガスコーニュのワイン：家から数分の地元市場とガスコーニュ料理をお楽しみください。</p></div>
+      <div class="carte"><h3>🎵 イベント</h3><p>レクトゥール写真の夏（7〜8月）、ジャズ・イン・マルシアック、ミランドのカントリーミュージックフェスティバル、蚤の市や夏のグルメ市場。</p></div>
+      <div class="carte"><h3>☀️ 暮らし</h3><p>南西フランスの青い空、緩やかな丘陵、木陰の道：サイクリングや散歩、そしてスローライフを愛する方に — 純粋なガスコーニュのやさしさ。</p></div>
+    </div>
+  </section>
+
+  <section id="calendrier">
+    <h2>空き状況</h2>
+    <p class="lead">オレンジの日程は予約済み。緑の日程は貸し出し可能です。</p>
+    <div class="cal-wrap">
+      <div class="cal-entete">
+        <button class="cal-nav" id="moisPrec" aria-label="前の月">‹</button>
+        <h3 id="titreMois"></h3>
+        <button class="cal-nav" id="moisSuiv" aria-label="次の月">›</button>
+      </div>
+      <div class="cal-jours"><span>月</span><span>火</span><span>水</span><span>木</span><span>金</span><span>土</span><span>日</span></div>
+      <div class="cal-grille" id="grilleCal"></div>
+      <div class="cal-legende">
+        <span class="leg-libre">空きあり</span>
+        <span class="leg-reserve">予約済み</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" style="background: var(--sable);">
+    <h2>お問い合わせ・ご予約</h2>
+    <p class="lead">ご質問やお見積もりのご依頼はこちらから。通常24時間以内にお返事します。</p>
+    <form onsubmit="event.preventDefault();
+      const sujet = encodeURIComponent('ご予約のお問い合わせ — アカンサスの家');
+      const corps = encodeURIComponent('お名前: ' + document.getElementById('nom').value +
+        '\\nメール: ' + document.getElementById('email').value +
+        '\\nチェックイン: ' + document.getElementById('arrivee').value +
+        '\\nチェックアウト: ' + document.getElementById('depart').value +
+        '\\n人数: ' + document.getElementById('pers').value +
+        '\\n\\nメッセージ:\\n' + document.getElementById('message').value);
+      window.location.href = 'mailto:lamaisonmedievalelectoure@gmail.com?subject=' + sujet + '&body=' + corps;">
+      <div class="form-2col">
+        <div><label for="nom">お名前</label><input id="nom" required placeholder="お名前" /></div>
+        <div><label for="email">メールアドレス</label><input id="email" type="email" required placeholder="you@example.com" /></div>
+      </div>
+      <div class="form-2col">
+        <div><label for="arrivee">ご希望のチェックイン日</label><input id="arrivee" type="date" /></div>
+        <div><label for="depart">チェックアウト日</label><input id="depart" type="date" /></div>
+      </div>
+      <div><label for="pers">人数</label><select id="pers"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8+</option></select></div>
+      <div><label for="message">メッセージ</label><textarea id="message" rows="5" placeholder="ご滞在のご希望をお聞かせください…"></textarea></div>
+      <button class="btn" type="submit">送信する</button>
+    </form>
+    <p class="note-contact">📍 レクトゥール（ジェール県、オクシタニー） &nbsp;·&nbsp; 📞 Guillaume Sers: +33 6 63 58 45 54 &nbsp;·&nbsp; 📞 Caroline Sers: +33 6 09 40 26 35 &nbsp;·&nbsp; ✉️ <a href="mailto:lamaisonmedievalelectoure@gmail.com">lamaisonmedievalelectoure@gmail.com</a></p>
+  </section>
+
+</main>
+
+<footer>
+  <p>© 2026 アカンサスの家（La Maison des Acanthes）— 貸し別荘（レクトゥール、ジェール県、オクシタニー）</p>
+  <p style="margin-top:6px;">[法的表示 · キャンセルポリシー · デポジット]</p>
+</footer>
+
+<script>
+  // ====== 予約：ここで予約済み期間を編集してください ======
+  const RESERVATIONS = [
+    { debut: "2026-12-19", fin: "2026-12-26" },
+    { debut: "2027-02-06", fin: "2027-02-13" },
+  ];
+
+  const JOUR_MS = 86400000;
+  const aujourdhui = new Date(); aujourdhui.setHours(0,0,0,0);
+  let curseur = new Date(aujourdhui.getFullYear(), aujourdhui.getMonth(), 1);
+  const MOIS = ["1月","2月","3月","4月","5月","6月","7月","8月","9月","10月","11月","12月"];
+
+  function estReservee(d) {
+    const t = d.getTime();
+    return RESERVATIONS.some(r => {
+      const debut = new Date(r.debut + "T00:00:00").getTime();
+      const fin = new Date(r.fin + "T00:00:00").getTime();
+      return t >= debut && t <= fin;
+    });
+  }
+
+  function afficherMois() {
+    document.getElementById("titreMois").textContent = MOIS[curseur.getMonth()] + " " + curseur.getFullYear();
+    const grille = document.getElementById("grilleCal");
+    grille.innerHTML = "";
+    const nbJours = new Date(curseur.getFullYear(), curseur.getMonth() + 1, 0).getDate();
+    const premierJour = (new Date(curseur.getFullYear(), curseur.getMonth(), 1).getDay() + 6) % 7;
+    for (let i = 0; i < premierJour; i++) {
+      grille.insertAdjacentHTML("beforeend", '<span class="cal-jour vide"></span>');
+    }
+    for (let j = 1; j <= nbJours; j++) {
+      const d = new Date(curseur.getFullYear(), curseur.getMonth(), j);
+      let cls = "cal-jour";
+      if (d < aujourdhui) cls += " passe";
+      else if (estReservee(d)) cls += " reserve";
+      else cls += " libre";
+      grille.insertAdjacentHTML("beforeend", '<span class="' + cls + '">' + j + "</span>");
+    }
+  }
+
+  document.getElementById("moisPrec").onclick = () => {
+    curseur = new Date(curseur.getFullYear(), curseur.getMonth() - 1, 1);
+    afficherMois();
+  };
+  document.getElementById("moisSuiv").onclick = () => {
+    curseur = new Date(curseur.getFullYear(), curseur.getMonth() + 1, 1);
+    afficherMois();
+  };
+  afficherMois();
+</script>
+</body>
+</html>

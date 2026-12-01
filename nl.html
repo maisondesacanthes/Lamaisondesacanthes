@@ -1,0 +1,437 @@
+
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>La Maison des Acanthes — Vakantiewoning in Lectoure, Gascogne, Occitanie</title>
+<style>
+  :root {
+    --vert-fonce: #2f5d50;
+    --vert-clair: #e8f2ee;
+    --sable: #f6f1e7;
+    --terre: #c17a4f;
+    --texte: #2b2b2b;
+    --gris: #6b7280;
+    font-family: Georgia, "Times New Roman", serif;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { color: var(--texte); background: #fff; line-height: 1.7; }
+  h1, h2, h3 { font-family: "Palatino Linotype", Georgia, serif; color: var(--vert-fonce); }
+  a { color: var(--vert-fonce); }
+
+  .hero {
+    background: linear-gradient(160deg, #2f5d50 0%, #1f3f36 100%);
+    color: #fff; text-align: center; padding: 90px 20px 100px;
+  }
+  .hero h1 { color: #fff; font-size: clamp(2rem, 5vw, 3.4rem); margin-bottom: 14px; letter-spacing: 1px; }
+  .hero p { font-size: 1.15rem; max-width: 640px; margin: 0 auto 30px; opacity: .92; }
+  .btn {
+    display: inline-block; background: var(--terre); color: #fff; text-decoration: none;
+    padding: 14px 34px; border-radius: 40px; font-size: 1.05rem;
+    font-family: system-ui, sans-serif; transition: background .2s;
+  }
+  .btn:hover { background: #a8653f; }
+  .btn.secondaire { background: transparent; border: 2px solid #fff; margin-left: 10px; }
+  .btn.secondaire:hover { background: rgba(255,255,255,.12); }
+
+  nav {
+    position: sticky; top: 0; z-index: 10; background: #fff;
+    box-shadow: 0 2px 10px rgba(0,0,0,.08);
+    display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; padding: 12px;
+    font-family: system-ui, sans-serif;
+  }
+  nav a { text-decoration: none; padding: 8px 16px; border-radius: 20px; font-size: .95rem; color: var(--texte); }
+  nav a:hover { background: var(--vert-clair); color: var(--vert-fonce); }
+  nav .langues { padding: 8px 12px; font-size: .9rem; font-family: system-ui, sans-serif; color: var(--gris); }
+  nav .langues a { color: var(--vert-fonce); padding: 0; }
+  nav .langues a:hover { background: none; text-decoration: underline; }
+
+  main { max-width: 1080px; margin: 0 auto; padding: 0 22px; }
+  section { padding: 70px 0; }
+  section h2 { font-size: 2rem; margin-bottom: 26px; text-align: center; }
+  section h2::after { content: ""; display: block; width: 60px; height: 3px; background: var(--terre); margin: 12px auto 0; border-radius: 2px; }
+  .lead { text-align: center; max-width: 720px; margin: 0 auto 40px; color: var(--gris); font-size: 1.08rem; }
+
+  .deux-colonnes { display: flex; gap: 46px; align-items: flex-start; flex-wrap: wrap; }
+  .deux-colonnes > div { flex: 1 1 340px; }
+  .photo {
+    border-radius: 14px; overflow: hidden; box-shadow: 0 4px 18px rgba(0,0,0,.09);
+    background: var(--sable); min-height: 220px; position: relative;
+    display: flex; align-items: center; justify-content: center; text-align: center;
+    color: #8a7c60; font-style: italic; padding: 18px;
+  }
+  .photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .photo figcaption {
+    position: absolute; bottom: 0; left: 0; right: 0;
+    background: linear-gradient(transparent, rgba(0,0,0,.65)); color: #fff;
+    padding: 26px 16px 12px; font-family: system-ui, sans-serif; font-size: .9rem; text-align: left;
+  }
+  .caracteristiques { list-style: none; margin-top: 18px; }
+  .caracteristiques li { padding: 11px 0 11px 32px; border-bottom: 1px solid #eee; position: relative; }
+  .caracteristiques li::before { content: "✦"; position: absolute; left: 4px; color: var(--terre); }
+
+  .grille-equip { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px; margin-top: 30px; }
+  .equip { background: var(--vert-clair); border-radius: 12px; padding: 16px 18px; font-family: system-ui, sans-serif; font-size: .97rem; }
+  .equip b { color: var(--vert-fonce); display: block; margin-bottom: 4px; }
+
+  table.tarifs { width: 100%; border-collapse: collapse; font-family: system-ui, sans-serif; }
+  table.tarifs th, table.tarifs td { padding: 14px 12px; text-align: center; border-bottom: 1px solid #e5e5e5; }
+  table.tarifs th { background: var(--vert-fonce); color: #fff; }
+  table.tarifs tr:nth-child(even) td { background: #faf9f6; }
+
+  .cartes { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 22px; margin-top: 30px; }
+  .carte {
+    background: #fff; border-radius: 14px; padding: 26px 22px;
+    box-shadow: 0 4px 18px rgba(0,0,0,.07); border-top: 4px solid var(--terre);
+  }
+  .carte h3 { margin-bottom: 10px; font-size: 1.15rem; }
+  .carte p { color: var(--gris); font-size: .97rem; }
+
+  .galerie { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 22px; margin-top: 30px; }
+
+  .cal-wrap { max-width: 460px; margin: 0 auto; background: #fff; border-radius: 16px; box-shadow: 0 4px 18px rgba(0,0,0,.08); padding: 26px; }
+  .cal-entete { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; font-family: system-ui, sans-serif; }
+  .cal-entete h3 { font-size: 1.15rem; text-transform: capitalize; }
+  .cal-nav { background: var(--vert-clair); border: none; width: 38px; height: 38px; border-radius: 50%; cursor: pointer; font-size: 1.1rem; color: var(--vert-fonce); }
+  .cal-nav:hover { background: #d5e6df; }
+  .cal-jours, .cal-grille { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; text-align: center; }
+  .cal-jours { font-family: system-ui, sans-serif; font-size: .78rem; color: var(--gris); margin-bottom: 8px; font-weight: 600; }
+  .cal-jour { padding: 9px 0; border-radius: 8px; font-family: system-ui, sans-serif; font-size: .92rem; }
+  .cal-jour.vide { visibility: hidden; }
+  .cal-jour.passe { color: #ccc; }
+  .cal-jour.libre { background: var(--vert-clair); color: var(--vert-fonce); }
+  .cal-jour.reserve { background: #f3dcd0; color: #b05e38; text-decoration: line-through; }
+  .cal-legende { display: flex; gap: 20px; justify-content: center; margin-top: 18px; font-family: system-ui, sans-serif; font-size: .85rem; color: var(--gris); }
+  .cal-legende span::before { content: ""; display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
+  .leg-libre::before { background: var(--vert-clair); border: 1px solid var(--vert-fonce); }
+  .leg-reserve::before { background: #f3dcd0; border: 1px solid #b05e38; }
+
+  form { max-width: 560px; margin: 0 auto; font-family: system-ui, sans-serif; display: grid; gap: 16px; }
+  label { font-weight: 600; font-size: .95rem; color: var(--vert-fonce); }
+  input, textarea, select {
+    width: 100%; padding: 12px 14px; border: 1px solid #d8d3c8; border-radius: 10px;
+    font: inherit; background: #fdfcf9;
+  }
+  input:focus, textarea:focus { outline: 2px solid var(--vert-clair); border-color: var(--vert-fonce); }
+  .form-2col { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  form .btn { border: none; cursor: pointer; justify-self: center; }
+  .note-contact { text-align: center; margin-top: 22px; color: var(--gris); font-size: .95rem; }
+
+  footer {
+    background: var(--vert-fonce); color: #e6efeb; text-align: center;
+    padding: 34px 20px; margin-top: 60px; font-family: system-ui, sans-serif; font-size: .9rem;
+  }
+  footer a { color: #fff; }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <h1>La Maison des Acanthes</h1>
+  <p>Lectoure, Gers, Occitanie — Een huis vol karakter in het hart van de "acropolis van Gascogne": een middeleeuwse stad van stadsmuren, thermen en de levensstijl van het Franse Zuidwesten.</p>
+  <a class="btn" href="#contact">Boeken / Offerte aanvragen</a>
+  <a class="btn secondaire" href="#calendrier">Beschikbaarheid bekijken</a>
+</header>
+
+<nav>
+  <a href="#maison">Het huis</a>
+  <a href="#galerie">Slaapkamers</a>
+  <a href="#sdbs">Badkamers</a>
+  <a href="#atelier">Het atelier</a>
+  <a href="#sejour">Woonkamer</a>
+  <a href="#cuisine">Keuken</a>
+  <a href="#equipements">Voorzieningen</a>
+  <a href="#tarifs">Tarieven</a>
+  <a href="#region">De streek</a>
+  <a href="#calendrier">Beschikbaarheid</a>
+  <a href="#contact">Contact</a>
+  <span class="langues">
+    <a href="index.html">FR</a> · <a href="en.html">EN</a> · <a href="de.html">DE</a> · <b>NL</b> · <a href="ja.html">JA</a>
+  </span>
+</nav>
+
+<main>
+
+  <section id="maison">
+    <h2>Het huis</h2>
+    <p class="lead">Gelegen op zijn rotsheuvel in het hart van de Lomagne opent ons stenen huis zijn deuren voor een verblijf als uit een andere tijd — in een van de mooiste stadjes van de Gascogne.</p>
+    <div class="deux-colonnes">
+      <div class="photo" style="min-height: 420px;">
+        📷 Hoekfoto van de website (bestand: WhatsApp Image 2026-11-03 at 16.20.44.jpeg)<br>Invoegen: &lt;img src="images/principale.jpg" alt="De lichte woonkamer van La Maison des Acanthes, antieke meubels en schilderijen"&gt;
+        <figcaption>De woonkamer, zijn antieke meubels en natuurlijke licht</figcaption>
+      </div>
+      <div>
+        <h3 style="font-size:1.25rem;">La Maison des Acanthes in het kort</h3>
+        <ul class="caracteristiques">
+          <li>Oppervlakte: 120 m² — Privé-binnenplaats met tafel en stoelen</li>
+          <li>2 slaapkamers — 4 slaapplaatsen</li>
+          <li>2 badkamers</li>
+          <li>Capaciteit: tot 4 gasten</li>
+          <li>Huisdieren: welkom 🐾</li>
+          <li>Privé-garage</li>
+          <li>Aankomst vanaf 16.00 uur — Vertrek vóór 11.00 uur</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="galerie">
+    <h2>De slaapkamers</h2>
+    <p class="lead">Twee knusse slaapkamers met ouderwetse charme: in de eerste een tweepersoonsbed aan een gedecoreerde muur, in de tweede een houten bed tegenover een marmeren haard op terracotta tegels — balken, gekleurde kleedjes en natuurlijk licht overal.</p>
+    <div class="galerie">
+      <figure class="photo">
+        📷 Foto "Slaapkamer 1" (bestand: 20260509_175445.jpg)<br>Invoegen: &lt;img src="images/chambre-1-a.jpg" alt="Slaapkamer 1 — tweepersoonsbed en fauteuil"&gt;
+        <figcaption>Slaapkamer 1 — tweepersoonsbed, fauteuil en grote spiegel</figcaption>
+      </figure>
+      <figure class="photo">
+        📷 Foto "Slaapkamer 1" (bestand: 20260509_175932.jpg)<br>Invoegen: &lt;img src="images/chambre-1-b.jpg" alt="Slaapkamer 1 — tweepersoonsbed en rode gedecoreerde muur"&gt;
+        <figcaption>Slaapkamer 1 — slaaphoek, lijsten en een vleugje rood</figcaption>
+      </figure>
+      <figure class="photo">
+        📷 Foto "Slaapkamer 2" (bestand: ch 2.jpeg)<br>Invoegen: &lt;img src="images/chambre-2-a.jpg" alt="Slaapkamer 2 — vintage metalen bed, zichtbare balken"&gt;
+        <figcaption>Slaapkamer 2 — vintage metalen bed onder zichtbare balken</figcaption>
+      </figure>
+      <figure class="photo">
+        📷 Foto "Slaapkamer 2" (bestand: WhatsApp Image 2026-11-03 at 16.21.11 (3).jpeg)<br>Invoegen: &lt;img src="images/chambre-2-b.jpg" alt="Slaapkamer 2 — houten bed, marmeren haard, terracotta"&gt;
+        <figcaption>Slaapkamer 2 — houten bed en marmeren haard, terracotta vloer</figcaption>
+      </figure>
+      <figure class="photo">
+        📷 Foto "Slaapkamer 2" (bestand: WhatsApp Image 2026-11-03 at 16.21.11 (6).jpeg)<br>Invoegen: &lt;img src="images/chambre-2-c.jpg" alt="Slaapkamer 2 — eenpersoonsbed en antieke stoel bij het raam"&gt;
+        <figcaption>Slaapkamer 2 — lichte slaaphoek en antieke stoel</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="sejour">
+    <h2>De woonkamer</h2>
+    <p class="lead">Het kloppende hart van het huis: een lichte woonkamer van steen en terracotta, met zijn groene bank, fauteuils uit vervlogen tijden en stucschouw met de beroemde acanthusmotieven. Een ronde tafel voor de maaltijden, boeken, grammofoonplaten en gezelschapsspellen voor stille avonden.</p>
+    <div class="galerie">
+      <figure class="photo">
+        📷 Foto "Woonkamer" (bestand: WhatsApp Image 2026-11-03 at 16.20.01.jpeg)<br>Invoegen: &lt;img src="images/sejour-1.jpg" alt="Woonkamer — groene bank, fauteuils, muren van natuursteen"&gt;
+        <figcaption>De woonkamer — groene bank en muren van natuursteen</figcaption>
+      </figure>
+      <figure class="photo">
+        📷 Foto "Woonkamer" (bestand: WhatsApp Image 2026-11-03 at 16.20.35.jpeg)<br>Invoegen: &lt;img src="images/sejour-2.jpg" alt="Woonkamer — stucschouw met acanthusmotieven, balken en fauteuils"&gt;
+        <figcaption>De stucschouw met acanthusmotieven, balken en fauteuils uit vervlogen tijden</figcaption>
+      </figure>
+      <figure class="photo">
+        📷 Foto "Woonkamer" (bestand: WhatsApp Image 2026-11-03 at 16.19.25.jpeg)<br>Invoegen: &lt;img src="images/sejour-3.jpg" alt="Woonkamer — ronde eettafel, buffet en haard"&gt;
+        <figcaption>Ronde eettafel, antiek buffet en raampjes met kleine ruiten</figcaption>
+      </figure>
+      <figure class="photo">
+        📷 Foto "Woonkamer" (bestand: WhatsApp Image 2026-11-03 at 16.20.09.jpeg)<br>Invoegen: &lt;img src="images/sejour-4.jpg" alt="Leeshoek — fauteuil, houten kist en lamp"&gt;
+        <figcaption>De leeshoek — fauteuil, houten kist en rustieke lamp</figcaption>
+      </figure>
+      <figure class="photo">
+        📷 Foto "Woonkamer" (bestand: WhatsApp Image 2026-11-03 at 16.20.03.jpeg)<br>Invoegen: &lt;img src="images/sejour-5.jpg" alt="Detail — boeken, grammofoonplaten en blauw keramische lamp"&gt;
+        <figcaption>Boeken, platen en blauw keramische lamp</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="sdbs">
+    <h2>De badkamers</h2>
+    <p class="lead">Twee verzorgde badkamers: een inloopdouche met dubbele wastafel en verlichte spiegel, en een tweede badkamer verlicht door een kleurrijk gebrandschilderd raam — een artistiek accent in huis.</p>
+    <div class="galerie">
+      <figure class="photo">
+        📷 Foto "Badkamer 1" (bestand: WhatsApp Image 2026-11-03 at 16.20.45.jpeg)<br>Invoegen: &lt;img src="images/sdb-1.jpg" alt="Badkamer — inloopdouche en dubbele wastafel"&gt;
+        <figcaption>Badkamer 1 — inloopdouche en dubbele wastafel</figcaption>
+      </figure>
+      <figure class="photo">
+        📷 Foto "Badkamer 2" (bestand: sdb 2.jpeg)<br>Invoegen: &lt;img src="images/sdb-2.jpg" alt="Badkamer 2 — douche, WC en kleurrijk gebrandschilderd raam"&gt;
+        <figcaption>Badkamer 2 — zijn kleurrijk gebrandschilderde raam</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="atelier" style="background: var(--vert-clair);">
+    <h2>Het kleine atelier</h2>
+    <p class="lead">Een hoekje gewijd aan creativiteit en rust: een houten bureau, schildersezel en penselen, baadt in licht. Ideaal om op afstand te werken, te schrijven of aquarelleren.</p>
+    <div class="galerie">
+      <figure class="photo">
+        📷 Foto "Klein atelier" (bestand: WhatsApp Image 2026-11-03 at 16.20.56.jpeg)<br>Invoegen: &lt;img src="images/atelier.jpg" alt="Klein atelier — houten bureau, schildersezel en abstract schilderij"&gt;
+        <figcaption>Het kleine atelier — schildersezel, penselen en natuurlijk licht</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="cuisine" style="background: var(--sable);">
+    <h2>De keuken</h2>
+    <p class="lead">Een keuken vol karakter met muren van natuursteen, terracotta vloer en houten meubels: moderne oven, gasfornuis, keramische gootsteen en koffiemachine voor een goede start van de dag.</p>
+    <div class="galerie">
+      <figure class="photo">
+        📷 Foto "Keuken" (bestand: WhatsApp Image 2026-11-03 at 16.20.40 (1).jpeg)<br>Invoegen: &lt;img src="images/cuisine-1.jpg" alt="Keuken — houten meubels, keramische gootsteen, oven en gasfornuis"&gt;
+        <figcaption>Keuken — keramische gootsteen, oven en gasfornuis</figcaption>
+      </figure>
+      <figure class="photo">
+        📷 Foto "Keuken" (bestand: WhatsApp Image 2026-11-03 at 16.20.41.jpeg)<br>Invoegen: &lt;img src="images/cuisine-2.jpg" alt="Keuken — houten werkblad, koffiemachine, gedecoreerde haard"&gt;
+        <figcaption>Keuken — koffiehoek met zijn gedecoreerde haard</figcaption>
+      </figure>
+      <figure class="photo">
+        📷 Foto "Keuken" (bestand: WhatsApp Image 2026-11-03 at 16.19.58.jpeg)<br>Invoegen: &lt;img src="images/cuisine-3.jpg" alt="Keuken — gootsteen, planken en betegelde muur met motief"&gt;
+        <figcaption>Keuken — planken, potten en tegels met motief</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="cour">
+    <h2>De binnenplaats</h2>
+    <p class="lead">Een klein paradijsje achter stenen muren: rozen, een oude put en een eethoekje om rustig te genieten van de Gascognische zon.</p>
+    <div class="galerie">
+      <figure class="photo">
+        📷 Foto "Binnenplaats" (bestand: WhatsApp Image 2026-11-03 at 16.19.57.jpeg)<br>Invoegen: &lt;img src="images/cour-1.jpg" alt="Binnenplaats — tafel en stoelen tegenover de oude put"&gt;
+        <figcaption>Tafel en stoelen tegenover de oude put</figcaption>
+      </figure>
+      <figure class="photo">
+        📷 Foto "Binnenplaats" (bestand: WhatsApp Image 2026-11-03 at 16.21.09 (1).jpeg)<br>Invoegen: &lt;img src="images/cour-2.jpg" alt="Binnenplaats — rozen, stenen muren en metalen stoelen"&gt;
+        <figcaption>Rosen en stenen muren, sfeer aan het einde van de dag</figcaption>
+      </figure>
+      <figure class="photo">
+        📷 Foto "Binnenplaats" (bestand: WhatsApp Image 2026-11-03 at 16.19.50.jpeg)<br>Invoegen: &lt;img src="images/cour-3.jpg" alt="Binnenplaats — eethoek met witte tafel en stoelen met gestreepte kussens"&gt;
+        <figcaption>De eethoek, gestreepte kussens en licht van het Zuidwesten</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="equipements" style="background: var(--sable);">
+    <h2>Voorzieningen &amp; comfort</h2>
+    <div class="grille-equip">
+      <div class="equip"><b>📶 Wi-Fi</b>Snel glasvezel, ideaal om op afstand te werken</div>
+      <div class="equip"><b>🍳 Keuken vol karakter</b>Natuursteen, terracotta, oven, gasfornuis, koffiemachine</div>
+      <div class="equip"><b>🧺 Wasmachine</b>Beddengoed en handdoeken inbegrepen</div>
+      <div class="equip"><b>🌳 Privé-binnenplaats</b>Tafel en stoelen, rozen en oude put — eten in de buitenlucht</div>
+      <div class="equip"><b>🚗 Garage</b>Privé-garage voor uw auto</div>
+      <div class="equip"><b>🐾 Huisdieren welkom</b>Uw viervoeters zijn van harte welkom</div>
+      <div class="equip"><b>👶 Babyuitrusting</b>Bedje en kinderstoel op verzoek</div>
+    </div>
+  </section>
+
+  <section id="tarifs">
+    <h2>Tarieven</h2>
+    <p class="lead">All-in tarieven: geen schoonmaakkosten, geen verrassingen. Neem contact op voor andere verblijfsduur.</p>
+    <table class="tarifs">
+      <tr><th>Seizoen</th><th>Periode</th><th>Per nacht</th><th>Per week (7 nachten)</th></tr>
+      <tr><td>Laagseizoen</td><td>Behalve juli, augustus en de kerstvakantie</td><td>€ 140</td><td>€ 840</td></tr>
+      <tr><td>Hoogseizoen</td><td>Juli, augustus en 15 december tot 10 januari</td><td>€ 160</td><td>€ 960</td></tr>
+    </table>
+    <p style="text-align:center; margin-top:26px; font-size:1.02rem; background:#fdf6ec; border:1px solid #e8d9c0; border-radius:12px; padding:16px 22px;"><b>Extra services (tegen bijbetaling):</b> op maat samengestelde activiteiten in de streek — lijst op aanvraag — en retourritten naar en van treinstations en luchthavens in de omgeving.</p>
+  </section>
+
+  <section id="region" style="background: var(--vert-clair);">
+    <h2>De streek — Lectoure en de Gascogne</h2>
+    <p class="lead">Hoofdstad van de Haut-Armagnac: Lectoure behoort tot de "Plus Beaux Détours de France" en heeft het Cittaslow-label — een stad van stadsmuren, tuinen en fonteinen, waar de tijd in Gascognisch tempo verstrijkt.</p>
+    <div class="cartes">
+      <div class="carte"><h3>🏰 Te bezoeken in Lectoure</h3><p>De gotische kathedraal Saint-Gervais met zijn Museum voor Religieuze Kunst, het kasteel van de Graven van Armagnac, de stadsmuren met middeleeuwse torens (waaronder de beroemde Tour d'Albinhac), het Archeologische Museum en de Werkplaats van het Pastel-blauw — het legendarische "Luilekkerland" wacht op u.</p></div>
+      <div class="carte"><h3>💧 Thermen &amp; wellness</h3><p>Lectoure is een kuurstad: het thermale centrum, gevestigd in een voormalig ziekenhuis uit de 17e eeuw, is de perfecte plek om bij te tanken tussen twee bezoeken.</p></div>
+      <div class="carte"><h3>🥾 In de omgeving</h3><p>De bastide-stadjes en dorpen van de Lomagne, het kasteel van Lavardens, La Romieu met zijn klooster, Condom, Auch met zijn kathedraal, de heuvels van de Armagnac en zijn distilleerderijen.</p></div>
+      <div class="carte"><h3>🍷 Gastronomie</h3><p>Foie gras, eendenborst, meloenen uit de Gers, armagnac en Gascognische wijnen: lokale markten en Gascognische keukens op enkele minuten van het huis.</p></div>
+      <div class="carte"><h3>🎵 Evenementen</h3><p>De Fotograiezomer van Lectoure (juli-augustus), Jazz in Marciac, het countrymuziekfestival van Mirande, rommelmarkten en zomerse voedselmarkten.</p></div>
+      <div class="carte"><h3>☀️ Levensstijl</h3><p>Blauwe lucht van het Zuidwesten, glooiende heuvels, beschaduwde wegen: ideaal om te fietsen, te wandelen en voor liefhebbers van rust — pure Gascognische zachtheid.</p></div>
+    </div>
+  </section>
+
+  <section id="calendrier">
+    <h2>Beschikbaarheid</h2>
+    <p class="lead">Data in oranje zijn al geboekt. Data in groen zijn beschikbaar.</p>
+    <div class="cal-wrap">
+      <div class="cal-entete">
+        <button class="cal-nav" id="moisPrec" aria-label="Vorige maand">‹</button>
+        <h3 id="titreMois"></h3>
+        <button class="cal-nav" id="moisSuiv" aria-label="Volgende maand">›</button>
+      </div>
+      <div class="cal-jours"><span>Ma</span><span>Di</span><span>Wo</span><span>Do</span><span>Vr</span><span>Za</span><span>Zo</span></div>
+      <div class="cal-grille" id="grilleCal"></div>
+      <div class="cal-legende">
+        <span class="leg-libre">Beschikbaar</span>
+        <span class="leg-reserve">Geboekt</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" style="background: var(--sable);">
+    <h2>Contact &amp; boeking</h2>
+    <p class="lead">Een vraag of offerte-aanvraag? Schrijf me — ik antwoord meestal binnen 24 uur.</p>
+    <form onsubmit="event.preventDefault();
+      const sujet = encodeURIComponent('Boekingsaanvraag — La Maison des Acanthes');
+      const corps = encodeURIComponent('Naam: ' + document.getElementById('nom').value +
+        '\\nE-mail: ' + document.getElementById('email').value +
+        '\\nAankomst: ' + document.getElementById('arrivee').value +
+        '\\nVertrek: ' + document.getElementById('depart').value +
+        '\\nPersonen: ' + document.getElementById('pers').value +
+        '\\n\\nBericht:\\n' + document.getElementById('message').value);
+      window.location.href = 'mailto:lamaisonmedievalelectoure@gmail.com?subject=' + sujet + '&body=' + corps;">
+      <div class="form-2col">
+        <div><label for="nom">Naam</label><input id="nom" required placeholder="Uw naam" /></div>
+        <div><label for="email">E-mail</label><input id="email" type="email" required placeholder="u@voorbeeld.nl" /></div>
+      </div>
+      <div class="form-2col">
+        <div><label for="arrivee">Gewenste aankomstdatum</label><input id="arrivee" type="date" /></div>
+        <div><label for="depart">Vertrekdatum</label><input id="depart" type="date" /></div>
+      </div>
+      <div><label for="pers">Aantal personen</label><select id="pers"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8+</option></select></div>
+      <div><label for="message">Bericht</label><textarea id="message" rows="5" placeholder="Vertel me over uw verblijfsplannen…"></textarea></div>
+      <button class="btn" type="submit">Mijn aanvraag versturen</button>
+    </form>
+    <p class="note-contact">📍 Lectoure (Gers, Occitanie) &nbsp;·&nbsp; 📞 Guillaume Sers: +33 6 63 58 45 54 &nbsp;·&nbsp; 📞 Caroline Sers: +33 6 09 40 26 35 &nbsp;·&nbsp; ✉️ <a href="mailto:lamaisonmedievalelectoure@gmail.com">lamaisonmedievalelectoure@gmail.com</a></p>
+  </section>
+
+</main>
+
+<footer>
+  <p>© 2026 La Maison des Acanthes — Vakantiewoning in Lectoure (Gers, Occitanie)</p>
+  <p style="margin-top:6px;">[Juridische vermelding · Annuleringsvoorwaarden · Borg]</p>
+</footer>
+
+<script>
+  // ====== BOEKINGEN: pas hier uw geboekte periodes aan ======
+  const RESERVATIONS = [
+    { debut: "2026-12-19", fin: "2026-12-26" },
+    { debut: "2027-02-06", fin: "2027-02-13" },
+  ];
+
+  const JOUR_MS = 86400000;
+  const aujourdhui = new Date(); aujourdhui.setHours(0,0,0,0);
+  let curseur = new Date(aujourdhui.getFullYear(), aujourdhui.getMonth(), 1);
+  const MOIS = ["januari","februari","maart","april","mei","juni","juli","augustus","september","oktober","november","december"];
+
+  function estReservee(d) {
+    const t = d.getTime();
+    return RESERVATIONS.some(r => {
+      const debut = new Date(r.debut + "T00:00:00").getTime();
+      const fin = new Date(r.fin + "T00:00:00").getTime();
+      return t >= debut && t <= fin;
+    });
+  }
+
+  function afficherMois() {
+    document.getElementById("titreMois").textContent = MOIS[curseur.getMonth()] + " " + curseur.getFullYear();
+    const grille = document.getElementById("grilleCal");
+    grille.innerHTML = "";
+    const nbJours = new Date(curseur.getFullYear(), curseur.getMonth() + 1, 0).getDate();
+    const premierJour = (new Date(curseur.getFullYear(), curseur.getMonth(), 1).getDay() + 6) % 7;
+    for (let i = 0; i < premierJour; i++) {
+      grille.insertAdjacentHTML("beforeend", '<span class="cal-jour vide"></span>');
+    }
+    for (let j = 1; j <= nbJours; j++) {
+      const d = new Date(curseur.getFullYear(), curseur.getMonth(), j);
+      let cls = "cal-jour";
+      if (d < aujourdhui) cls += " passe";
+      else if (estReservee(d)) cls += " reserve";
+      else cls += " libre";
+      grille.insertAdjacentHTML("beforeend", '<span class="' + cls + '">' + j + "</span>");
+    }
+  }
+
+  document.getElementById("moisPrec").onclick = () => {
+    curseur = new Date(curseur.getFullYear(), curseur.getMonth() - 1, 1);
+    afficherMois();
+  };
+  document.getElementById("moisSuiv").onclick = () => {
+    curseur = new Date(curseur.getFullYear(), curseur.getMonth() + 1, 1);
+    afficherMois();
+  };
+  afficherMois();
+</script>
+</body>
+</html>

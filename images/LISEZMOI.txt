@@ -1,0 +1,45 @@
+DOSSIER IMAGES — La maison des acanthes
+======================================
+
+Déposez ici vos photos, renommées EXACTEMENT comme ci-dessous.
+Le site les affichera automatiquement.
+
+PHOTO PRINCIPALE
+  images/principale.jpg
+  ← Fichier d'origine : "WhatsApp Image 2026-11-03 at 16.20.44.jpeg" (salon lumineux)
+
+CHAMBRE 1
+  images/chambre-1-a.jpg   ← "20260509_175445.jpg" (lit double, fauteuil, grand miroir)
+  images/chambre-1-b.jpg   ← "20260509_175932.jpg" (lit double, mur rouge, cadres)
+
+CHAMBRE 2
+  images/chambre-2-a.jpg   ← "ch 2.jpeg" (lit métal vintage, poutres)
+  images/chambre-2-b.jpg   ← "WhatsApp Image 2026-11-03 at 16.21.11 (3).jpeg" (lit en bois, cheminée stuc/marbre, tomettes)
+  images/chambre-2-c.jpg   ← "WhatsApp Image 2026-11-03 at 16.21.11 (6).jpeg" (lit simple, chaise ancienne)
+
+SALON / SÉJOUR
+  images/sejour-1.jpg       ← "WhatsApp Image 2026-11-03 at 16.20.01.jpeg" (canapé vert, pierre apparente)
+  images/sejour-2.jpg       ← "WhatsApp Image 2026-11-03 at 16.20.35.jpeg" (cheminée stuc acanthes, poutres)
+  images/sejour-3.jpg       ← "WhatsApp Image 2026-11-03 at 16.19.25.jpeg" (table ronde, buffet)
+  images/sejour-4.jpg       ← "WhatsApp Image 2026-11-03 at 16.20.09.jpeg" (coin lecture, coffre)
+  images/sejour-5.jpg       ← "WhatsApp Image 2026-11-03 at 16.20.03.jpeg" (livres, vinyles, lampe bleue)
+
+SALLES DE BAIN
+  images/sdb-1.jpg          ← "WhatsApp Image 2026-11-03 at 16.20.45.jpeg" (douche italienne, double vasque)
+  images/sdb-2.jpg          ← "sdb 2.jpeg" (douche, WC, vitraux colorés)
+
+ATELIER
+  images/atelier.jpg        ← "WhatsApp Image 2026-11-03 at 16.20.56.jpeg" (bureau, chevalet)
+
+CUISINE
+  images/cuisine-1.jpg      ← "WhatsApp Image 2026-11-03 at 16.20.40 (1).jpeg" (évier céramique, four, plaques)
+  images/cuisine-2.jpg      ← "WhatsApp Image 2026-11-03 at 16.20.41.jpeg" (coin café, cheminée décorée)
+  images/cuisine-3.jpg      ← "WhatsApp Image 2026-11-03 at 16.19.58.jpeg" (étagères, carrelage)
+
+COUR
+  images/cour-1.jpg         ← "WhatsApp Image 2026-11-03 at 16.19.57.jpeg" (table, puits)
+  images/cour-2.jpg         ← "WhatsApp Image 2026-11-03 at 16.21.09 (1).jpeg" (rosiers, murs pierre)
+  images/cour-3.jpg         ← "WhatsApp Image 2026-11-03 at 16.19.50.jpeg" (coin repas, coussins rayés)
+
+ASTUCE : sur GitHub, cliquez sur "Add file" > "Upload files" dans le dossier images/
+pour déposer toutes vos photos d'un coup, puis renommez-les avec les noms ci-dessus.
