@@ -361,6 +361,8 @@
         <span class="leg-libre">Disponible</span>
         <span class="leg-reserve">Réservé</span>
       </div>
+      <p style="text-align:center; margin-top:14px; font-family:system-ui,sans-serif; font-size:.95rem; color:#b05e38;"><b>Séjour minimum : 2 nuits.</b></p>
+
     </div>
   </section>
 
@@ -376,7 +378,7 @@
         '\\nDépart : ' + document.getElementById('depart').value +
         '\\nPersonnes : ' + document.getElementById('pers').value +
         '\\n\\nMessage :\\n' + document.getElementById('message').value);
-      window.location.href = 'mailto:maisondesacanthes@gmail.com?subject=' + sujet + '&body=' + corps;">
+      window.location.href = 'mailto:' + ('maisondes' + 'acanthes' + '@gmail' + '.com') + '?subject=' + sujet + '&body=' + corps;">
       <div class="form-2col">
         <div><label for="nom">Nom</label><input id="nom" required placeholder="Votre nom" /></div>
         <div><label for="email">E-mail</label><input id="email" type="email" required placeholder="vous@exemple.fr" /></div>
@@ -389,7 +391,7 @@
       <div><label for="message">Message</label><textarea id="message" rows="5" placeholder="Parlez-moi de votre projet de séjour…"></textarea></div>
       <button class="btn" type="submit">Envoyer ma demande</button>
     </form>
-    <p class="note-contact">📍 Lectoure (Gers, Occitanie) &nbsp;·&nbsp; 📞 Guillaume Sers : +33 6 63 58 45 54 &nbsp;·&nbsp; 📞 Caroline Sers : +33 6 09 40 26 35 &nbsp;·&nbsp; ✉️ <a href="mailto:maisondesacanthes@gmail.com">maisondesacanthes@gmail.com</a></p>
+    <p class="note-contact">📍 Lectoure (Gers, Occitanie) &nbsp;·&nbsp; 📞 Guillaume Sers : <span class="tel-obf"></span> &nbsp;·&nbsp; 📞 Caroline Sers : <span class="tel-obf"></span> &nbsp;·&nbsp; ✉️ <a href="#" class="mail-obf"></a></p>
   </section>
 
 </main>
@@ -456,6 +458,14 @@
     afficherMois();
   };
   afficherMois();
+
+  // ====== Protection des coordonnées contre les robots d'aspiration ======
+  const _tel = document.querySelectorAll('.tel-obf');
+  const _nums = [['63','58','45','54'],['09','40','26','35']];
+  _tel.forEach((el, i) => { el.textContent = '+33 6 ' + _nums[i].join(' '); });
+  const _m = document.querySelector('.mail-obf');
+  if (_m) { const _a = 'maisondes' + 'acanthes' + '@gmail' + '.com';
+    _m.href = 'mailto:' + _a; _m.textContent = _a; }
 </script>
 </body>
 </html>
