@@ -327,6 +327,8 @@
         <span class="leg-libre">空きあり</span>
         <span class="leg-reserve">予約済み</span>
       </div>
+      <p style="text-align:center; margin-top:14px; font-family:system-ui,sans-serif; font-size:.95rem; color:#b05e38;"><b>最短滞在：2泊。</b></p>
+
     </div>
   </section>
 
@@ -341,7 +343,7 @@
         '\\nチェックアウト: ' + document.getElementById('depart').value +
         '\\n人数: ' + document.getElementById('pers').value +
         '\\n\\nメッセージ:\\n' + document.getElementById('message').value);
-      window.location.href = 'mailto:maisondesacanthes@gmail.com?subject=' + sujet + '&body=' + corps;">
+      window.location.href = 'mailto:' + ('maisondes' + 'acanthes' + '@gmail' + '.com') + '?subject=' + sujet + '&body=' + corps;">
       <div class="form-2col">
         <div><label for="nom">お名前</label><input id="nom" required placeholder="お名前" /></div>
         <div><label for="email">メールアドレス</label><input id="email" type="email" required placeholder="you@example.com" /></div>
@@ -354,7 +356,7 @@
       <div><label for="message">メッセージ</label><textarea id="message" rows="5" placeholder="ご滞在のご希望をお聞かせください…"></textarea></div>
       <button class="btn" type="submit">送信する</button>
     </form>
-    <p class="note-contact">📍 レクトゥール（ジェール県、オクシタニー） &nbsp;·&nbsp; 📞 Guillaume Sers: +33 6 63 58 45 54 &nbsp;·&nbsp; 📞 Caroline Sers: +33 6 09 40 26 35 &nbsp;·&nbsp; ✉️ <a href="mailto:maisondesacanthes@gmail.com">maisondesacanthes@gmail.com</a></p>
+    <p class="note-contact">📍 レクトゥール（ジェール県、オクシタニー） &nbsp;·&nbsp; 📞 Guillaume Sers: <span class="tel-obf"></span> &nbsp;·&nbsp; 📞 Caroline Sers: <span class="tel-obf"></span> &nbsp;·&nbsp; ✉️ <a href="#" class="mail-obf"></a></p>
   </section>
 
 </main>
@@ -420,6 +422,14 @@
     afficherMois();
   };
   afficherMois();
+
+  // ====== Protection des coordonnées contre les robots d'aspiration ======
+  const _tel = document.querySelectorAll('.tel-obf');
+  const _nums = [['63','58','45','54'],['09','40','26','35']];
+  _tel.forEach((el, i) => { el.textContent = '+33 6 ' + _nums[i].join(' '); });
+  const _m = document.querySelector('.mail-obf');
+  if (_m) { const _a = 'maisondes' + 'acanthes' + '@gmail' + '.com';
+    _m.href = 'mailto:' + _a; _m.textContent = _a; }
 </script>
 </body>
 </html>
